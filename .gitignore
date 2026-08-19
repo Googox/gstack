@@ -44,3 +44,6 @@ docs/throughput-*.json
 
 # gbrain local source-staging dir (capability checks, source clones) — runtime artifact
 .sources/
+
+# ProjectAtlas local index + MCP config (per-contributor opt-in, absolute local paths)
+.projectatlas/

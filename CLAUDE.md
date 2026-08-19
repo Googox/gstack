@@ -1021,3 +1021,26 @@ add --path <dir>` (no `--url`): URL-managed sources can auto-reclone, and the
 sync code walk for them requires an explicit `--allow-reclone` opt-in.
 
 <!-- gstack-gbrain-search-guidance:end -->
+
+## ProjectAtlas (optional, per-contributor opt-in — not a gstack default)
+
+[ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) is an external,
+unrelated Rust-native repository-intelligence MCP server: a local SQLite map
+of folder/file purposes, symbols, and code-graph relations, offered as a
+deterministic (non-embedding) alternative to GBrain for repo navigation.
+gstack does not install, bundle, manage, or depend on it — nothing in this
+repo assumes it's present.
+
+If a contributor has installed it and run `projectatlas init` in this repo,
+`.projectatlas/` appears at the repo root (gitignored — a local SQLite index
+plus an MCP config containing absolute local paths, never portable and never
+committed) and its MCP tools (`atlas_session_brief`, `atlas_overview`,
+`atlas_folders`, `atlas_files`, `atlas_search`, etc.) become available in
+that session. GBrain already covers this repo by default (see "GBrain Search
+Guidance" above) and is the preferred tool when both are available; only
+reach for ProjectAtlas MCP tools in a session where GBrain isn't set up but
+ProjectAtlas tools are present.
+
+Do not proactively run `projectatlas init` or generate its MCP config — like
+installing gbrain, it's a per-contributor choice, not something to set up on
+someone's behalf.
